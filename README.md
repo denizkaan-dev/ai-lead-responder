@@ -1,5 +1,7 @@
 # AI Lead Responder
 
+[![CI](https://github.com/denizkaan-dev/ai-lead-responder/actions/workflows/ci.yml/badge.svg)](https://github.com/denizkaan-dev/ai-lead-responder/actions/workflows/ci.yml)
+
 > **Demo project.** A public, trimmed-down version of a lead-response service for small businesses. The demo company, *Northside Heating & Air*, is fictional.
 
 Answers every inbound lead in under a minute. A website form posts a lead. An LLM triages it (emergency, quote, existing customer or spam) and drafts a reply in the business's voice and the customer's language. Then the service:

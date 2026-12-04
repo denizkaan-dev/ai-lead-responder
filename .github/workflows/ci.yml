@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Make sure no secret files are tracked
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|service-account.*\.json$|credentials.*\.json$|(^|/)token\.json$'; then
+            echo "Secret files must never be committed."
+            exit 1
+          fi
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Replay the README quick start
+        run: |
+          cp .env.example .env
+          uvicorn leadresponder.app:app --env-file .env --port 8000 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          python scripts/send_test_leads.py | tee leads.txt
+          grep -q "category=emergency urgency=3" leads.txt
+          grep -q "action=ignored_spam" leads.txt
+          grep -q "language=es" leads.txt
+          if grep -q "ERRORS" leads.txt; then cat server.log; exit 1; fi
