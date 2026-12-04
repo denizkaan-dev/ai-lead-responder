@@ -1,0 +1,47 @@
+# Demo client. Northside Heating & Air is a made-up company.
+# Copy this file to clients/<client-id>.yaml for each real client.
+# Secrets never go here: *_env keys name an environment variable instead.
+
+webhook_key: change-me-northside      # forms POST to /lead/northside?key=...
+safe_mode: false                      # true = drafts go to the owner on Telegram, nothing is sent
+
+business:
+  name: Northside Heating & Air
+  services: furnace repair, AC repair, new installs, maintenance plans
+  service_area: Northside and surrounding towns
+  hours: Mon-Fri 8am-6pm
+  phone: (555) 010-0000
+  booking_link: https://example.com/book
+  faq: |
+    Free in-home estimates for new installs.
+    Maintenance plan: $15/month, includes two tune-ups a year.
+    We service all major furnace and AC brands.
+  tone_examples: |
+    "Hi Sarah, thanks for reaching out! We can get someone out to take a look. Here's our booking link..."
+    "Sorry to hear the heat's out. Give us a call right away and we'll get a tech on the way."
+  # signature: optional override of the closing line
+
+smtp:
+  host: ""                            # e.g. smtp.yourdomain.com; empty = log only
+  port: 587
+  username: replies@example.com
+  password_env: SMTP_PASSWORD_NORTHSIDE
+  from_name: Northside Heating & Air
+  from_address: replies@example.com
+
+# Email (IMAP) intake is available in the production version only.
+# In this demo, enabling it stops the app at startup with a clear error.
+imap:
+  enabled: false
+  host: imap.example.com
+  port: 993
+  username: leads@example.com
+  password_env: IMAP_PASSWORD_NORTHSIDE
+  folder: INBOX
+  poll_seconds: 30
+
+sheets:
+  spreadsheet_id: ""                  # share the sheet with your service account's email
+
+telegram:
+  chat_id: ""                         # the owner's chat with your bot
